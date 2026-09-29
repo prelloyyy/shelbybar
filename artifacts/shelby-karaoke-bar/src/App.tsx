@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   CalendarDays,
   Clock3,
+  Dices,
   MapPin,
   Menu as MenuIcon,
   Mic2,
@@ -348,6 +349,8 @@ function Home() {
                   <div className="perk"><Sparkles size={21} aria-hidden="true" /><h3>Кальянная карта</h3><p>Дымный финал длинного вечера.</p></div>
                   <div className="perk"><Music2 size={21} aria-hidden="true" /><h3>Авторский бар</h3><p>Напитки с характером и своей историей.</p></div>
                   <div className="perk"><CalendarDays size={21} aria-hidden="true" /><h3>Банкеты</h3><p>Дни рождения и корпоративы без сценария.</p></div>
+                  <div className="perk"><Dices size={21} aria-hidden="true" /><h3>Настольные игры</h3><p>Играйте компанией между припевами.</p></div>
+                  <div className="perk"><Dices size={21} aria-hidden="true" /><h3>Игры 18+ с алкоголем</h3><p>Для взрослых гостей и долгих ночей.</p></div>
                 </div>
               </div>
               <div className="about-card reveal reveal-delay-2" aria-label="Атмосфера бара">
