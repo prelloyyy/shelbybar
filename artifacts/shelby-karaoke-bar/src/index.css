@@ -95,6 +95,38 @@ body::before {
   mix-blend-mode: screen;
 }
 
+.snowfall {
+  position: fixed;
+  z-index: 34;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -8px;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255, 250, 240, .88);
+  box-shadow: 0 0 5px rgba(255, 250, 240, .6);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snowflake-drift-right { animation-name: snow-fall-right; }
+.snowflake-drift-left { animation-name: snow-fall-left; }
+
+@keyframes snow-fall-right {
+  from { transform: translate3d(0, -2vh, 0); }
+  to { transform: translate3d(5vw, 108vh, 0); }
+}
+
+@keyframes snow-fall-left {
+  from { transform: translate3d(0, -2vh, 0); }
+  to { transform: translate3d(-5vw, 108vh, 0); }
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;
@@ -704,6 +736,47 @@ a:focus-visible {
   gap: 1.5rem;
 }
 
+.menu-section-holiday {
+  --primary: 40 63% 64%;
+  --accent: 43 74% 66%;
+  background: #281719;
+}
+
+.menu-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.menu-tabs {
+  display: flex;
+  max-width: 100%;
+  gap: .45rem;
+  overflow-x: auto;
+}
+
+.menu-tab {
+  min-height: 44px;
+  padding: .7rem 1rem;
+  border: 1px solid hsl(var(--border));
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  font: inherit;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.menu-tab:hover { border-color: hsl(var(--primary)); color: hsl(var(--foreground)); }
+.menu-tab[aria-selected='true'] { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+
 .menu-grid {
   display: grid;
   gap: 1rem;
@@ -770,7 +843,8 @@ a:focus-visible {
 }
 
 .menu-item-name { color: hsl(var(--foreground)); font-size: .84rem; line-height: 1.45; }
-.menu-item-desc { display: block; margin-top: .15rem; color: hsl(var(--muted-foreground)); font-size: .7rem; }
+.menu-item-details { display: inline-block; margin-left: .4rem; color: hsl(var(--muted-foreground)); font-size: .68rem; font-weight: 500; }
+.menu-item-desc { display: block; margin-top: .2rem; color: hsl(var(--muted-foreground)); font-size: .7rem; font-style: italic; line-height: 1.55; }
 .menu-item-price { color: hsl(var(--accent)); font-size: .82rem; font-weight: 800; white-space: nowrap; }
 
 .gallery-section {
@@ -1028,4 +1102,5 @@ a:focus-visible {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .snowfall { display: none; }
 }

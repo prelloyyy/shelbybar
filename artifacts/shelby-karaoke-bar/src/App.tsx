@@ -26,6 +26,7 @@ import nightSideImage from '@assets/image_1790196199738.png';
 import heroImage from '@assets/shelby-hero.jpg';
 import brandLogo from '@assets/62216AAC-31A6-454A-8404-222CC6DDBE28_1790390503453.png';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { holidayMenu, kitchenMenu, type MenuCategory, type MenuTab } from '@/data/menu';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
@@ -39,95 +40,26 @@ import {
 const queryClient = new QueryClient();
 const phoneHref = 'tel:+79191660331';
 
-type MenuItem = {
-  name: string;
-  details?: string;
-  price: string;
-};
-
-type MenuCategory = {
-  number: string;
-  name: string;
-  items: MenuItem[];
-};
-
-const kitchenMenu: MenuCategory[] = [
-  {
-    number: '01',
-    name: 'Фирменное блюдо',
-    items: [{ name: 'Стейк «Шелби»', details: 'стейк из свиной корейки с грибным соусом и картофельными дольками', price: '550 ₽' }],
-  },
-  {
-    number: '02',
-    name: 'Фирменные бургеры',
-    items: [
-      { name: 'Фирменный бургер с говядиной', details: '300 г', price: '690 ₽' },
-      { name: 'Фирменный бургер с бараниной', details: '300 г', price: '690 ₽' },
-    ],
-  },
-  {
-    number: '03',
-    name: 'Бургеры',
-    items: [
-      { name: 'Бургер с говяжьей котлетой', details: '300 г', price: '500 ₽' },
-      { name: 'Бургер с куриной котлетой', details: '300 г', price: '500 ₽' },
-    ],
-  },
-  {
-    number: '04',
-    name: 'Шаурма',
-    items: [
-      { name: 'Шаурма с курицей', details: '300 г', price: '390 ₽' },
-      { name: 'Шаурма со свининой', details: '320 г', price: '410 ₽' },
-    ],
-  },
-  {
-    number: '05',
-    name: 'Салаты',
-    items: [
-      { name: 'Цезарь с курицей / креветками', price: '400 ₽' },
-      { name: 'Греческий', price: '400 ₽' },
-    ],
-  },
-  {
-    number: '06',
-    name: 'Горячие закуски',
-    items: [
-      { name: 'Жареная брынза', details: '200 г', price: '350 ₽' },
-      { name: 'Жареный сулугуни', details: '200 г', price: '350 ₽' },
-      { name: 'Картошка фри', details: '180 г', price: '200 ₽' },
-      { name: 'Крылья Баффало', details: '250 г', price: '400 ₽' },
-      { name: 'Чесночные гренки', details: '200 г', price: '300 ₽' },
-      { name: 'Кольца кальмара', details: '150 г', price: '350 ₽' },
-      { name: 'Луковые кольца', details: '110 г', price: '250 ₽' },
-      { name: 'Креветки закусочные (вареные / жареные)', details: '200 г', price: '550 ₽' },
-      { name: 'Долма в виноградных листьях', details: '200 г', price: '500 ₽' },
-      { name: 'Наггетсы', details: '200 г', price: '300 ₽' },
-      { name: 'Начос в ассортименте', price: '300 ₽' },
-      { name: 'Дополнительный соус на выбор', price: '100 ₽' },
-    ],
-  },
-  {
-    number: '07',
-    name: 'Холодные закуски',
-    items: [
-      { name: 'Мясное ассорти', details: '250 г', price: '700 ₽' },
-      { name: 'Сырное ассорти', details: '350 г', price: '600 ₽' },
-      { name: 'Ассорти солений', details: '430 г', price: '450 ₽' },
-      { name: 'Овощное ассорти', details: '370 г', price: '500 ₽' },
-      { name: 'Селёдочка с луком', details: '170 г', price: '400 ₽' },
-      { name: 'Фруктовое ассорти', details: '280 г', price: '600 ₽' },
-      { name: 'Ореховое ассорти', price: '600 ₽' },
-    ],
-  },
-];
-
 const navItems = [
   { href: '#about', label: 'О нас' },
   { href: '#menu', label: 'Меню' },
   { href: '#gallery', label: 'Галерея' },
   { href: '#contacts', label: 'Контакты' },
 ];
+
+const menuTabs: { id: MenuTab; label: string }[] = [
+  { id: 'kitchen', label: 'Кухня' },
+  { id: 'holiday', label: 'Новогоднее' },
+];
+
+const snowflakes = Array.from({ length: 36 }, (_, index) => ({
+  id: index,
+  left: `${(index * 43) % 100}%`,
+  delay: `-${(index * 7) % 25}s`,
+  duration: `${17 + ((index * 11) % 16)}s`,
+  size: `${index % 5 === 0 ? 5 : index % 2 === 0 ? 2 : 3}px`,
+  opacity: 0.3 + ((index * 13) % 60) / 100,
+}));
 
 type GalleryTile = {
   code: string;
@@ -217,6 +149,27 @@ function useReveal() {
   }, []);
 }
 
+function Snowfall() {
+  return (
+    <div className="snowfall" aria-hidden="true">
+      {snowflakes.map((flake) => (
+        <span
+          className={`snowflake ${flake.id % 2 === 0 ? 'snowflake-drift-right' : 'snowflake-drift-left'}`}
+          key={flake.id}
+          style={{
+            left: flake.left,
+            animationDelay: flake.delay,
+            animationDuration: flake.duration,
+            width: flake.size,
+            height: flake.size,
+            opacity: flake.opacity,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function Header({ menuOpen, onToggle, onBook }: { menuOpen: boolean; onToggle: () => void; onBook: () => void }) {
   const closeOnNavigate = () => {
     if (menuOpen) onToggle();
@@ -266,7 +219,8 @@ function MenuCategoryList({ categories }: { categories: MenuCategory[] }) {
               <div className="menu-item" role="listitem" key={`${category.name}-${item.name}-${item.details ?? ''}`}>
                 <div className="menu-item-name">
                   {item.name}
-                  {item.details && <span className="menu-item-desc">{item.details}</span>}
+                  {item.details && <span className="menu-item-details">{item.details}</span>}
+                  {item.description && <span className="menu-item-desc">{item.description}</span>}
                 </div>
                 <span className="menu-item-price">{item.price}</span>
               </div>
@@ -280,6 +234,7 @@ function MenuCategoryList({ categories }: { categories: MenuCategory[] }) {
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuTab, setMenuTab] = useState<MenuTab>('kitchen');
   const [bookingOpen, setBookingOpen] = useState(false);
   const bookingDialogRef = useRef<HTMLDialogElement>(null);
   useReveal();
@@ -303,8 +258,11 @@ function Home() {
     meta.setAttribute('content', description);
   }, []);
 
+  const activeMenu = menuTab === 'holiday' ? holidayMenu : kitchenMenu;
+
   return (
     <div id="top">
+      <Snowfall />
       <Header
         menuOpen={menuOpen}
         onToggle={() => setMenuOpen((open) => !open)}
@@ -362,17 +320,41 @@ function Home() {
           </div>
         </section>
 
-        <section className="section menu-section" id="menu" aria-labelledby="menu-title">
+        <section className={`section menu-section${menuTab === 'holiday' ? ' menu-section-holiday' : ''}`} id="menu" aria-labelledby="menu-title">
           <div className="shell">
             <div className="section-heading reveal">
               <div>
                 <span className="eyebrow">02 / Меню</span>
-                <h2 id="menu-title">Сначала<br />закажите ещё</h2>
+                <h2 id="menu-title">
+                  {menuTab === 'holiday' ? <>Новогоднее<br />меню</> : <>Сначала<br />закажите ещё</>}
+                </h2>
               </div>
-              <p>Плотная кухня для долгих ночей. Листайте, выбирайте, звоните — остальное уже за нами.</p>
+              <p>
+                {menuTab === 'holiday'
+                  ? 'Праздничные блюда для новогоднего вечера в «Шелби».'
+                  : 'Плотная кухня для долгих ночей. Листайте, выбирайте, звоните — остальное уже за нами.'}
+              </p>
             </div>
-            <div role="tabpanel" aria-label="Меню кухни">
-              <MenuCategoryList categories={kitchenMenu} />
+            <div className="menu-controls">
+              <div className="menu-tabs" role="tablist" aria-label="Раздел меню">
+                {menuTabs.map((tab) => (
+                  <button
+                    className="menu-tab"
+                    id={`menu-tab-${tab.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={menuTab === tab.id}
+                    aria-controls="menu-content"
+                    key={tab.id}
+                    onClick={() => setMenuTab(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div id="menu-content" role="tabpanel" aria-labelledby={`menu-tab-${menuTab}`}>
+              <MenuCategoryList categories={activeMenu} />
             </div>
           </div>
         </section>
